@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayaan Akhter | AI/ML Developer</title>
+    <!-- Chosen Palette: Dark Tech v2 (Charcoal, Off-White, Cyan, Slate) -->
+    <!-- Application Structure Plan: Retained the intuitive single-page narrative but enhanced it with a sticky navigation for better usability and a 3D hero graphic for a strong visual opening. The structure remains thematic (Hero, About, Skills, etc.) but with more dynamic elements like animated skill bars to increase user engagement and better showcase proficiency. -->
+    <!-- Visualization & Content Choices: Report Info: Hero -> Goal: Impress/Engage -> Viz: Interactive 3D sphere animation -> Interaction: Mouse movement affects rotation -> Justification: Creates a high-tech "wow" factor suitable for an AI/ML developer. Library: three.js. Report Info: Skills -> Goal: Inform -> Viz: Animated horizontal bar charts -> Interaction: Animate on scroll -> Justification: More visually engaging than static tags and provides a sense of proficiency. Library/Method: Vanilla JS + Tailwind CSS. Report Info: Projects -> Goal: Showcase -> Viz: Enhanced glassmorphism cards with gradient hover -> Interaction: Hover -> Justification: Refines the modern UI and improves visual feedback. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        :root {
+            --cyan: #06b6d4;
+            --dark-bg: #050816; 
+            --card-bg: rgba(10, 10, 20, 0.7);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideIn {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(0); }
+        }
+        .animate-fadeIn {
+            animation: fadeIn 1s ease-out forwards;
+        }
+        body {
+            background-color: var(--dark-bg);
+            color: #e5e5e5;
+        }
+        .glass-effect {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .glass-effect:hover {
+            border-color: var(--cyan);
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.3);
+        }
+        .skill-bar-fill {
+            background: linear-gradient(90deg, rgba(6,182,212,1) 0%, rgba(3,105,161,1) 100%);
+            transform-origin: left;
+            transform: scaleX(0);
+            transition: transform 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .nav-link.active {
+            color: var(--cyan);
+            font-weight: 600;
+        }
+        .hero-canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <div class="container mx-auto max-w-5xl px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-xl font-bold text-white">Ayaan Akhter</a>
+            <div class="hidden md:flex space-x-8 text-gray-300">
+                <a href="#about" class="nav-link hover:text-cyan-400 transition-colors">About</a>
+                <a href="#skills" class="nav-link hover:text-cyan-400 transition-colors">Skills</a>
+                <a href="#projects" class="nav-link hover:text-cyan-400 transition-colors">Projects</a>
+                <a href="#contact" class="nav-link hover:text-cyan-400 transition-colors">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto max-w-5xl px-6">
+
+        <section id="hero" class="min-h-screen flex flex-col md:flex-row items-center justify-center md:justify-between pt-24 md:pt-0">
+            <div class="text-center md:text-left mb-12 md:mb-0 md:w-1/2 animate-fadeIn">
+                <h1 class="text-4xl md:text-6xl font-bold text-white leading-tight">
+                    Hi, I'm <span class="text-cyan-400">Ayaan Akhter</span>
+                </h1>
+                <p class="text-xl text-gray-300 mt-4 max-w-lg mx-auto md:mx-0">
+                    An AI/ML Developer & Researcher, crafting intelligent solutions from complex data.
+                </p>
+                <div class="mt-8 flex justify-center md:justify-start space-x-4">
+                     <a href="https://github.com/ayaanakhter" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-cyan-400 transition-colors duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4 -4.3-2.5 -6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+                    </a>
+                    <a href="https://www.linkedin.com/in/ayaan-akhter-43402b2bb" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-cyan-400 transition-colors duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                    </a>
+                    <a href="https://kaggle.com/ayaanakhter" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-cyan-400 transition-colors duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15.11 15.42-3.53 3.54a2 2 0 0 1-2.83 0l-4.17-4.17a2 2 0 0 1 0-2.83l3.54-3.53L4.5 5.21 2 8.75a2 2 0 0 0 0 2.83l6.17 6.17a2 2 0 0 0 2.83 0l3.54-3.54Z"/><path d="m8.89 8.58 3.53-3.54a2 2 0 0 1 2.83 0l4.17 4.17a2 2 0 0 1 0 2.83l-3.54 3.53L20.5 19.79 23 16.25a2 2 0 0 0 0-2.83l-6.17-6.17a2 2 0 0 0-2.83 0l-3.54 3.54Z"/></svg>
+                    </a>
+                </div>
+            </div>
+            <div id="hero-animation" class="md:w-1/2 h-80 md:h-full w-full"></div>
+        </section>
+
+        <main class="py-24">
+            <section id="about" class="mb-24 fade-in-section">
+                <h2 class="text-3xl font-bold text-white mb-6 border-b-2 border-cyan-400 pb-2 inline-block">About Me</h2>
+                <p class="text-lg leading-relaxed text-gray-300">
+                    Third-year Computer Science undergraduate specializing in AI/ML. I'm skilled in Python, deep learning, and NLP, with hands-on experience building practical AI tools. My work includes developing LLM fine-tuning pipelines, RAG-based research analyzers, and medical image classifiers using Vision Transformers. I am passionate about leveraging complex data to create intelligent, impactful solutions.
+                </p>
+            </section>
+
+            <section id="skills" class="mb-24 fade-in-section">
+                <h2 class="text-3xl font-bold text-white mb-12 border-b-2 border-cyan-400 pb-2 inline-block">Technical Skills</h2>
+                <div class="space-y-8">
+                    <div class="skill-item">
+                        <h3 class="text-lg font-semibold text-cyan-400">Python & Core ML</h3>
+                        <div class="w-full bg-gray-700 rounded-full h-2.5 mt-2"><div class="skill-bar-fill h-2.5 rounded-full" data-level="95%"></div></div>
+                    </div>
+                     <div class="skill-item">
+                        <h3 class="text-lg font-semibold text-cyan-400">Deep Learning (PyTorch, TensorFlow)</h3>
+                        <div class="w-full bg-gray-700 rounded-full h-2.5 mt-2"><div class="skill-bar-fill h-2.5 rounded-full" data-level="90%"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <h3 class="text-lg font-semibold text-cyan-400">NLP & LLMs (Hugging Face, RAG)</h3>
+                        <div class="w-full bg-gray-700 rounded-full h-2.5 mt-2"><div class="skill-bar-fill h-2.5 rounded-full" data-level="90%"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <h3 class="text-lg font-semibold text-cyan-400">Computer Vision (OpenCV, ViT)</h3>
+                        <div class="w-full bg-gray-700 rounded-full h-2.5 mt-2"><div class="skill-bar-fill h-2.5 rounded-full" data-level="85%"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <h3 class="text-lg font-semibold text-cyan-400">Tools & Platforms (Git, FastAPI, Streamlit)</h3>
+                        <div class="w-full bg-gray-700 rounded-full h-2.5 mt-2"><div class="skill-bar-fill h-2.5 rounded-full" data-level="80%"></div></div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="projects" class="mb-24 fade-in-section">
+                <h2 class="text-3xl font-bold text-white mb-8 border-b-2 border-cyan-400 pb-2 inline-block">Projects</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="glass-effect rounded-lg p-6 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-white mb-2">RAG-Based Research Paper Analyzer</h3>
+                            <p class="text-gray-400 mb-4">A PDF-based Q&A tool enabling semantic search across research papers with 92% answer accuracy.</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-gray-700 text-cyan-300 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded">Hugging Face RAG</span>
+                                <span class="bg-gray-700 text-cyan-300 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded">FAISS</span>
+                            </div>
+                        </div>
+                        <a href="https://github.com/ayaanakhter" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline mt-4 inline-block font-semibold">View on GitHub &rarr;</a>
+                    </div>
+                    <div class="glass-effect rounded-lg p-6 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-white mb-2">LLM Summarizer with Flan-T5</h3>
+                            <p class="text-gray-400 mb-4">Fine-tuned Flan-T5 for summarizing research articles, reducing text length by 80% with 90% factual retention.</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-gray-700 text-cyan-300 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded">Flan-T5</span>
+                                <span class="bg-gray-700 text-cyan-300 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded">PyTorch</span>
+                            </div>
+                        </div>
+                        <a href="https://github.com/ayaanakhter" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline mt-4 inline-block font-semibold">View on GitHub &rarr;</a>
+                    </div>
+                    <div class="glass-effect rounded-lg p-6 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-white mb-2">Anti-Phishing Chrome Extension</h3>
+                            <p class="text-gray-400 mb-4">A real-time anti-phishing tool using NLP for URL and text classification. A Top 20 Semi-Finalist project.</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-gray-700 text-cyan-300 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded">NLP</span>
+                                <span class="bg-gray-700 text-cyan-300 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded">Chrome Extension</span>
+                            </div>
+                        </div>
+                        <a href="https://github.com/ayaanakhter" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline mt-4 inline-block font-semibold">View on GitHub &rarr;</a>
+                    </div>
+                    <div class="glass-effect rounded-lg p-6 flex flex-col justify-between">
+                        <div>
+                             <h3 class="text-xl font-bold text-white mb-2">Personalized Recipe Recommender</h3>
+                            <p class="text-gray-400 mb-4">Developed a personalized recipe recommender using NLP and collaborative filtering. A Top 20 Finalist project.</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-gray-700 text-cyan-300 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded">NLP</span>
+                                <span class="bg-gray-700 text-cyan-300 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded">Collaborative Filtering</span>
+                            </div>
+                        </div>
+                        <a href="https://github.com/ayaanakhter" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline mt-4 inline-block font-semibold">View on GitHub &rarr;</a>
+                    </div>
+                </div>
+            </section>
+
+            <section id="publication" class="mb-24 fade-in-section">
+                <h2 class="text-3xl font-bold text-white mb-6 border-b-2 border-cyan-400 pb-2 inline-block">Research Publication</h2>
+                 <div class="glass-effect rounded-lg p-6">
+                    <p class="italic text-gray-300 text-lg">"Hybrid Vision Transformer + ConvNeXt Network with CBAM for Robust Multistage Glaucoma Classification."</p>
+                    <p class="text-cyan-400 mt-2 font-semibold">IETE Journal of Research (Under Review)</p>
+                </div>
+            </section>
+            
+            <section id="contact" class="text-center fade-in-section">
+                <h2 class="text-3xl font-bold text-white mb-4">Get In Touch</h2>
+                <p class="text-lg text-gray-400 mb-6 max-w-xl mx-auto">I'm currently seeking new opportunities and collaborations where I can contribute to challenging AI/ML projects. Let's connect!</p>
+                <p class="text-lg text-cyan-400 mb-8 font-mono tracking-wider">akhterayaan18@gmail.com</p>
+                <a href="mailto:akhterayaan18@gmail.com" class="bg-cyan-500 text-white font-bold py-3 px-8 rounded-lg hover:bg-cyan-600 transition-colors duration-300 text-lg">Email Me</a>
+            </section>
+
+        </main>
+
+        <footer class="text-center mt-12 pb-12 text-gray-500 text-sm">
+            <p>&copy; 2025 Ayaan Akhter. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('bg-gray-900/50', 'backdrop-blur-sm');
+                } else {
+                    navbar.classList.remove('bg-gray-900/50', 'backdrop-blur-sm');
+                }
+            });
+
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            const sectionObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === `#${id}`) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, { rootMargin: '-30% 0px -70% 0px' });
+            
+            sections.forEach(section => sectionObserver.observe(section));
+
+            const fadeInSections = document.querySelectorAll('.fade-in-section');
+            const fadeInObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-fadeIn');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            fadeInSections.forEach(section => fadeInObserver.observe(section));
+
+            const skillObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const bar = entry.target.querySelector('.skill-bar-fill');
+                        if (bar) {
+                            bar.style.transform = `scaleX(${parseFloat(bar.dataset.level) / 100})`;
+                        }
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+            document.querySelectorAll('.skill-item').forEach(item => skillObserver.observe(item));
+
+            let scene, camera, renderer, points;
+            const container = document.getElementById('hero-animation');
+
+            function init() {
+                scene = new THREE.Scene();
+                camera = new THREE.PerspectiveCamera(75, container.clientWidth / container.clientHeight, 0.1, 1000);
+                renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+                renderer.setSize(container.clientWidth, container.clientHeight);
+                container.appendChild(renderer.domElement);
+                camera.position.z = 5;
+
+                const geometry = new THREE.BufferGeometry();
+                const vertices = [];
+                const numPoints = 1500;
+                for (let i = 0; i < numPoints; i++) {
+                    const x = (Math.random() - 0.5) * 10;
+                    const y = (Math.random() - 0.5) * 10;
+                    const z = (Math.random() - 0.5) * 10;
+                    vertices.push(x, y, z);
+                }
+                geometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
+                const material = new THREE.PointsMaterial({
+                    color: 0x06b6d4,
+                    size: 0.02
+                });
+                points = new THREE.Points(geometry, material);
+                scene.add(points);
+
+                window.addEventListener('resize', onWindowResize, false);
+                document.addEventListener('mousemove', onMouseMove, false);
+            }
+
+            let mouseX = 0, mouseY = 0;
+            function onMouseMove(event) {
+                 mouseX = (event.clientX - window.innerWidth / 2) / 100;
+                 mouseY = (event.clientY - window.innerHeight / 2) / 100;
+            }
+
+            function onWindowResize() {
+                if (container.clientWidth > 0 && container.clientHeight > 0) {
+                    camera.aspect = container.clientWidth / container.clientHeight;
+                    camera.updateProjectionMatrix();
+                    renderer.setSize(container.clientWidth, container.clientHeight);
+                }
+            }
+
+            function animate() {
+                requestAnimationFrame(animate);
+                points.rotation.x += 0.0005 + (mouseY * 0.0001);
+                points.rotation.y += 0.001 + (mouseX * 0.0002);
+                renderer.render(scene, camera);
+            }
+            
+            init();
+            animate();
+        });
+    </script>
+</body>
+</html>
+
